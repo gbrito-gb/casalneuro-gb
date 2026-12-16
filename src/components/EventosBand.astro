@@ -1,0 +1,17 @@
+---
+import Cta from './Cta.astro';
+import eventos from '../data/eventos.json';
+const ano = Math.max(...eventos.map((e) => e.ano));
+const lista = eventos.filter((e) => e.ano === ano);
+---
+<section class="band" id="eventos" aria-labelledby="t-ev">
+  <img src="/img/plateia-band.webp" alt="" aria-hidden="true" loading="lazy" />
+  <div class="wrap">
+    <h2 id="t-ev">Onde estivemos <b class="gold">em {ano}</b></h2>
+    <ul class="tour">{lista.map((e) => <li><b>{e.nome}</b><span>{e.cidade}</span></li>)}</ul>
+    <div class="next">
+      <p>Seu evento pode ser <b>o próximo.</b></p>
+      <Cta href="/contato" label="Convide o Casal Neuro" />
+    </div>
+  </div>
+</section>

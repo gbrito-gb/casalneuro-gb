@@ -1,0 +1,6 @@
+---
+import MedicoPage from '../components/MedicoPage.astro';
+import medicos from '../data/medicos.json';
+const m = medicos.find((x) => x.slug === 'daniel-paranhos');
+---
+<MedicoPage m={m} />

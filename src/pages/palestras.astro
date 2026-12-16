@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import EventosBand from '../components/EventosBand.astro';
+import temas from '../data/temas.json';
+import medicos from '../data/medicos.json';
+const formatos = [
+  { t: 'Palestra', d: 'Para congressos, eventos corporativos e encontros com famílias.' },
+  { t: 'Curso', d: 'Conteúdo aprofundado, dividido em encontros.' },
+  { t: 'Formação', d: 'Capacitação de equipes de escolas, redes de ensino e empresas.' },
+];
+---
+<Base title="Palestras e formações · Carolina e Daniel Paranhos · Casal Neuro" description="Palestras, cursos e formações sobre neurodesenvolvimento com a neuropediatra Carolina Paranhos e o neurologista Daniel Paranhos. Temas, eventos, imprensa e convite." whatsapp="Olá, vim pelo site e quero convidar o Casal Neuro para uma palestra.">
+  <section class="dark phero">
+    <div class="wrap phero-split">
+      <div>
+        <span class="crumb"><a href="/">Início</a> · Palestras e formações</span>
+        <h1>Conhecimento sobre neurodesenvolvimento, <b>no palco e na sala de aula.</b></h1>
+        <p class="lead">Para organizadores de eventos, escolas, prefeituras, empresas e imprensa. Aqui você encontra tudo para convidar o Casal Neuro.</p>
+        <div class="acts"><Cta href="/contato?assunto=palestra" label="Convide o Casal Neuro" /><a class="btn2" href="#imprensa">Para a imprensa</a></div>
+      </div>
+      <div class="phero-img" style="aspect-ratio:4/3.4"><img src="/img/palco-maos.webp" alt="Carolina e Daniel no palco, de microfone na mão, diante do telão com a foto dos dois" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="lt">Formatos</span></h2></div>
+      <div class="grid3c">
+        {formatos.map((f) => <div class="box"><span class="ic"><Icon name="pal" size={26} /></span><h3>{f.t}</h3><p>{f.d}</p><p><span class="todo">duração e público a confirmar</span></p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="light sec" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <h2><span class="lt">Temas</span></h2>
+        <ul class="themes">{temas.map((t) => <li>{t.tema}</li>)}</ul>
+        <p style="margin-top:14px"><span class="todo">temas sugeridos, a confirmar</span></p>
+      </div>
+      <div class="media"><img src="/img/carolina-palco-sentada.webp" alt="Carolina Paranhos falando ao microfone em uma mesa-redonda" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <EventosBand />
+
+  <section class="light sec" id="imprensa">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="lt">Para a</span> imprensa</h2><p class="lead">Minicurrículos, imagens e contato direto para entrevistas e matérias.</p></div>
+      <div class="grid2">
+        {medicos.map((m) => <div class="box"><h3>{m.nomeCompleto}</h3><p>{m.especialidade} · {m.crm} · {m.rqe}</p><p>{m.bio[0]}</p></div>)}
+      </div>
+      <div class="callout" style="margin-top:24px">
+        <div>
+          <h3>Logo e fotos</h3>
+          <p>Logo do Casal Neuro em PNG, para fundo escuro e fundo claro. <span class="todo">fotos em alta resolução a disponibilizar</span></p>
+        </div>
+        <div class="dl">
+          <a class="btn2" href="/img/logo-casal-neuro-fundo-escuro.png" download>Logo, fundo escuro</a>
+          <a class="btn2" href="/img/logo-casal-neuro-fundo-claro.png" download>Logo, fundo claro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark final">
+    <img class="wm" src="/img/infinito.png" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap" style="position:relative">
+      <h2><span class="lt">Vamos conversar sobre</span> <span class="hl">o seu evento?</span></h2>
+      <p class="lead">Conte o tipo de evento, a cidade e a data prevista. Retornamos com as possibilidades de formato.</p>
+      <div class="acts"><Cta href="/contato?assunto=palestra" label="Enviar convite" /></div>
+    </div>
+  </section>
+</Base>

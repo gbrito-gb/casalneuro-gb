@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import PersonCard from '../components/PersonCard.astro';
+import FinalCta from '../components/FinalCta.astro';
+import medicos from '../data/medicos.json';
+---
+<Base title="Nossa história · Casal Neuro, Carolina e Daniel Paranhos" description="Conheça a história do Casal Neuro, empresa de educação em neurodesenvolvimento criada pela neuropediatra Carolina Paranhos e pelo neurologista Daniel Paranhos.">
+  <section class="dark phero">
+    <div class="wrap">
+      <span class="crumb"><a href="/">Início</a> · Quem somos</span>
+      <h1>Educar é abrir caminhos. <b>É por isso que existimos.</b></h1>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <img class="wm" src="/img/infinito.png" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap split" style="position:relative">
+      <div class="prose">
+        <p class="first">O Casal Neuro nasceu do nosso relacionamento e de interesses que sempre nos aproximaram: a medicina, as pessoas e a educação. Somos Carolina Farias Paranhos, médica neuropediatra, e Daniel Rocha Paranhos, médico neurologista. Compartilhamos a convicção de que o acesso ao conhecimento pode ampliar possibilidades e melhorar a vida das pessoas.</p>
+        <p>Ensinar sempre fez parte de quem somos. Para nós, ensinar significa facilitar o caminho até a compreensão: tornar um assunto complexo mais acessível, acolher dúvidas e ajudar cada pessoa a construir um aprendizado que faça sentido em sua vida.</p>
+        <p>Foi dessa afinidade que surgiu o Casal Neuro, uma empresa de educação dedicada a aproximar o conhecimento sobre neurodesenvolvimento das famílias, das escolas e dos ambientes de trabalho. Queremos contribuir para que as pessoas com transtornos do neurodesenvolvimento encontrem, nesses espaços, mais compreensão, apoio e oportunidades.</p>
+        <p>Por meio de projetos educativos, palestras, cursos e formações, nossa proposta é conectar ciência e prática, respeitando os desafios de quem aprende e a realidade de quem precisa desse conhecimento no dia a dia.</p>
+        <p>Nossa história é construída a partir das pessoas que encontramos e das necessidades que nos mobilizam. É por elas que buscamos ampliar o alcance do que sabemos e dar sentido ao que fazemos.</p>
+      </div>
+      <div class="media sticky"><img src="/img/palco-sorriso.webp" alt="Carolina e Daniel sorrindo no palco, durante um congresso" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="dark sec">
+    <div class="wrap">
+      <p class="statement">É pelas pessoas que buscamos ampliar o alcance do que sabemos <b>e dar sentido ao que fazemos.</b></p>
+      <div class="links">
+        <Cta href="/contato" label="Convide o Casal Neuro" />
+        <a class="btn2" href="/projetos">Conheça nossos projetos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="lt">Quem</span> somos</h2></div>
+      <div class="people" style="max-width:820px">{medicos.map((m) => <PersonCard m={m} />)}</div>
+    </div>
+  </section>
+</Base>

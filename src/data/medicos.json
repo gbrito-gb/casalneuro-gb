@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "carolina-paranhos",
+    "nome": "Carolina Paranhos",
+    "nomeCompleto": "Dra. Carolina Farias Paranhos",
+    "especialidade": "Neuropediatra",
+    "crm": "CRM 29550",
+    "rqe": "RQE 22498",
+    "foto": "/img/carolina.webp",
+    "fotoAlt": "Dra. Carolina Paranhos sorrindo, de blazer verde-oliva",
+    "fotoPos": "38% 30%",
+    "linha": "Neuropediatra, com formação em Epilepsia e Eletroencefalografia. Atende crianças com TEA e outras condições do neurodesenvolvimento.",
+    "instagram": "https://www.instagram.com/dra.carolinaparanhos/",
+    "titulo": "Médica neuropediatra",
+    "bio": [
+      "Médica neuropediatra, palestrante e cofundadora do Casal Neuro, onde atua na direção executiva. Possui formação complementar em Epilepsia e Eletroencefalografia e foi docente da Escola Bahiana de Medicina e Saúde Pública.",
+      "Atua no atendimento de crianças com Transtorno do Espectro Autista (TEA) e outras condições do neurodesenvolvimento, utilizando uma abordagem clínica estruturada, criteriosa e baseada em evidências científicas.",
+      "Sua trajetória integra assistência nos setores público e privado e educação, com o compromisso de tornar o conhecimento sobre neurodesenvolvimento mais acessível às famílias e aos profissionais que acompanham a infância."
+    ],
+    "areas": [
+      "Neurodesenvolvimento infantil",
+      "Transtorno do Espectro Autista (TEA)",
+      "Epilepsia e Eletroencefalografia",
+      "Educação para famílias e profissionais da infância"
+    ],
+    "fotoPalco": "/img/carolina-palco.webp",
+    "fotoPalcoAlt": "Carolina Paranhos palestrando, de vestido branco, com microfone",
+    "instagramNome": "@dra.carolinaparanhos"
+  },
+  {
+    "slug": "daniel-paranhos",
+    "nome": "Daniel Paranhos",
+    "nomeCompleto": "Dr. Daniel Rocha Paranhos",
+    "especialidade": "Neurologista",
+    "crm": "CRM 30827",
+    "rqe": "RQE 21543",
+    "foto": "/img/daniel.webp",
+    "fotoAlt": "Dr. Daniel Paranhos sentado em banqueta, de terno cinza, em estúdio azul",
+    "fotoPos": "center 18%",
+    "linha": "Neurologista e preceptor da Residência em Neurologia do Hospital Geral Roberto Santos. Atende adultos com transtornos do neurodesenvolvimento.",
+    "instagram": "https://www.instagram.com/dr.danielparanhos/",
+    "titulo": "Médico neurologista",
+    "bio": [
+      "Médico neurologista, preceptor da Residência Médica em Neurologia do Hospital Geral Roberto Santos, palestrante e cofundador do Casal Neuro, onde atua na direção executiva.",
+      "Atua no atendimento de adultos com transtornos do neurodesenvolvimento, com abordagem clínica criteriosa, escuta atenta e prática baseada em evidências científicas.",
+      "Está em fase de conclusão do fellowship em Epilepsia e Eletroencefalografia e cursa MBA em Gestão na PUC. Sua trajetória reúne assistência médica, formação de novos especialistas e educação, conectando conhecimento científico às necessidades de pacientes, famílias e profissionais."
+    ],
+    "_bio": "TODO(casal): o terceiro parágrafo tem informações com prazo (fellowship, MBA)",
+    "areas": [
+      "Transtornos do neurodesenvolvimento na vida adulta",
+      "Epilepsia e Eletroencefalografia",
+      "Formação de novos especialistas em Neurologia",
+      "Educação para pacientes, famílias e profissionais"
+    ],
+    "fotoPalco": "/img/daniel-palco.webp",
+    "fotoPalcoAlt": "Daniel Paranhos palestrando diante de um telão azul",
+    "instagramNome": "@dr.danielparanhos"
+  }
+]

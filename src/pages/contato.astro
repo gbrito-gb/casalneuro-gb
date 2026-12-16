@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+---
+<Base title="Contato · Convide o Casal Neuro para palestras e formações" description="Convide Carolina e Daniel Paranhos para palestras, cursos e formações sobre neurodesenvolvimento, ou fale sobre o PINE e pedidos de imprensa.">
+  <section class="dark phero" style="padding-bottom:72px">
+    <div class="wrap">
+      <span class="crumb"><a href="/">Início</a> · Contato</span>
+      <h1>Convide o <b>Casal Neuro.</b></h1>
+      <p class="lead">Palestras, PINE, imprensa ou outro assunto: conte o que você precisa e retornamos o contato.</p>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <div class="wrap contact-grid">
+      <form class="form" id="form" novalidate>
+        <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required /></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="tel">Telefone ou WhatsApp</label><input id="tel" name="telefone" type="tel" autocomplete="tel" /></div>
+        <div class="field"><label for="inst">Instituição</label><input id="inst" name="instituicao" autocomplete="organization" /></div>
+        <div class="field"><label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto" required>
+            <option value="palestra">Palestra, curso ou formação</option>
+            <option value="pine">PINE</option>
+            <option value="imprensa">Imprensa</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="field"><label for="tipo">Tipo de evento</label><input id="tipo" name="tipo_evento" placeholder="Congresso, escola, empresa..." /></div>
+        <div class="field"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" /></div>
+        <div class="field"><label for="data">Data prevista</label><input id="data" name="data_prevista" type="date" /></div>
+        <div class="field full"><label for="msg">Mensagem</label><textarea id="msg" name="mensagem"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off" /></div>
+        <label class="consent full"><input type="checkbox" name="consentimento" required /> <span>Concordo com o uso dos meus dados para o Casal Neuro responder a este contato, conforme o <a href="/privacidade">aviso de privacidade</a>.</span></label>
+        <p class="form-note full" id="note" hidden></p>
+        <button class="cta full" type="submit"><span>Enviar mensagem</span><i><Icon name="arrow" size={20} /></i></button>
+      </form>
+
+      <aside class="side">
+        <div class="box"><h3>WhatsApp</h3>{site.whatsapp ? <a href={`https://wa.me/${site.whatsapp}`}>Conversar agora</a> : <span class="todo">número a confirmar</span>}</div>
+        <div class="box"><h3>E-mail</h3>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="todo">e-mail institucional a confirmar</span>}</div>
+        <div class="box"><h3>Instagram</h3>{site.redes.map((r) => <a href={r.url}>{r.nome}</a>)}</div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('form') as HTMLFormElement;
+  const note = document.getElementById('note') as HTMLParagraphElement;
+  const assunto = new URLSearchParams(location.search).get('assunto');
+  if (assunto) (form.elements.namedItem('assunto') as HTMLSelectElement).value = assunto;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    note.hidden = false;
+    if (!form.checkValidity()) {
+      note.textContent = 'Preencha nome, e-mail válido e marque o consentimento para enviar.';
+      form.reportValidity();
+      return;
+    }
+    // TODO: enviar para a função serverless (Brevo ou Resend) quando as chaves estiverem configuradas
+    note.textContent = 'O envio do formulário ainda está sendo configurado. Enquanto isso, fale com a gente pelo Instagram @casal.neuro.';
+  });
+</script>

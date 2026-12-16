@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from './Cta.astro';
+import FinalCta from './FinalCta.astro';
+import temas from '../data/temas.json';
+interface Props { m: any; extra?: boolean }
+const { m } = Astro.props;
+const primeiro = m.nome.split(' ')[0];
+---
+<Base title={`${m.nomeCompleto}, ${m.especialidade.toLowerCase()} · Casal Neuro`} description={`${m.bio[0]}`} whatsapp={`Olá, vim pelo site e quero convidar ${m.nome.startsWith('Carolina') ? 'a Dra. Carolina' : 'o Dr. Daniel'} para uma palestra.`}>
+  <section class="dark phero">
+    <div class="wrap phero-split">
+      <div>
+        <span class="crumb"><a href="/">Início</a> · <a href="/nossa-historia">Quem somos</a> · {m.nome}</span>
+        <h1>{m.nomeCompleto.replace(m.nome.split(' ')[1], '')}<b>{m.nome.split(' ')[1]}</b></h1>
+        <p class="lead">{m.titulo} · {m.crm} · {m.rqe}</p>
+        <div class="acts">
+          <Cta href="/contato" label={`Convidar ${m.nome.startsWith('Carolina') ? 'a Carolina' : 'o Daniel'}`} />
+          <a class="btn2" href={m.instagram}>{m.instagramNome}</a>
+        </div>
+      </div>
+      <div class="phero-img"><img src={m.foto} alt={m.fotoAlt} style={`object-position:${m.fotoPos}`} fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <img class="wm" src="/img/infinito.png" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap split" style="position:relative">
+      <div>
+        <h2><span class="lt">Minicurrículo</span></h2>
+        <div class="prose">{m.bio.map((p: string, i: number) => <p class={i === 0 ? 'first' : ''}>{p}</p>)}</div>
+      </div>
+      <div>
+        <h2><span class="lt">Áreas de</span> atuação</h2>
+        <ul class="checks">{m.areas.map((a: string) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="light sec" style="padding-top:0">
+    <div class="wrap split rev">
+      <div class="media"><img src={m.fotoPalco} alt={m.fotoPalcoAlt} loading="lazy" style="aspect-ratio:4/3.4" /></div>
+      <div>
+        <h2><span class="lt">Temas de</span> palestra</h2>
+        {/* TODO(casal): confirmar temas de cada médico */}
+        <ul class="themes">{temas.map((t) => <li>{t.tema}</li>)}</ul>
+        <p style="margin-top:14px"><span class="todo">temas sugeridos, a confirmar</span></p>
+        <div class="links"><Cta href="/palestras" label="Ver palestras e formações" /></div>
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  <FinalCta />
+</Base>

@@ -1,0 +1,6 @@
+[
+  { "id": "pine", "icone": "pine", "titulo": "PINE", "texto": "Curso de capacitação para professores e profissionais da educação, organizado em módulos, com material completo e comprovação de capacitação.", "publico": "Prefeituras, secretarias e escolas", "status": "ativo", "link": "/projetos/pine" },
+  { "id": "desenvolver", "icone": "des", "titulo": "DESENVOLVER", "texto": "Encontros presenciais que unem experiência e ciência de uma forma leve, com mães, pais e a comunidade escolar, para falar sobre neurodesenvolvimento infantil. Projeto autoral da Dra. Carolina.", "selo": "Site próprio", "status": "ativo", "link": "/projetos", "_link": "TODO(casal): URL do site do DESENVOLVER" },
+  { "id": "podcast", "icone": "pod", "titulo": "Podcast Casal Neuro", "texto": "Um momento de conversa sobre neurologia, desenvolvimento e neurodesenvolvimento.", "selo": "Em breve", "status": "em breve", "link": "/projetos" },
+  { "id": "palestras", "icone": "pal", "titulo": "Palestras e formações", "texto": "Palestras, cursos e formações sob medida para escolas, empresas e eventos.", "publico": "Instituições e organizadores", "status": "ativo", "link": "/palestras", "destaque": true }
+]

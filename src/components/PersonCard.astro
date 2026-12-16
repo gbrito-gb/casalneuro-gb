@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { m: { slug: string; nome: string; especialidade: string; crm: string; rqe: string; foto: string; fotoAlt: string; fotoPos: string; linha: string } }
+const { m } = Astro.props;
+---
+<a class="person" href={`/${m.slug}`}>
+  <div class="ph"><img src={m.foto} alt={m.fotoAlt} style={`object-position:${m.fotoPos}`} loading="lazy" /></div>
+  <div class="bd">
+    <h3>{m.nome}</h3>
+    <p class="role">{m.especialidade} · {m.crm} · {m.rqe}</p>
+    <p>{m.linha}</p>
+    <span class="more">Ver trajetória <i><Icon name="arrow" size={16} /></i></span>
+  </div>
+</a>

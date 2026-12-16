@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { p: { icone: string; titulo: string; texto: string; publico?: string; selo?: string; link: string; destaque?: boolean } }
+const { p } = Astro.props;
+---
+<a class:list={['card', { hi: p.destaque }]} href={p.link}>
+  <span class="ic"><Icon name={p.icone} size={26} /></span>
+  <h3>{p.titulo}</h3>
+  <p>{p.texto}</p>
+  <span class="foot">
+    {p.selo ? <span class="badge">{p.selo}</span> : <span class="for">{p.publico}</span>}
+    <span class="arr"><Icon name="arrow" size={18} /></span>
+  </span>
+</a>

@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import medicos from '../../data/medicos.json';
+---
+<Base title="PINE · Capacitação em neurodesenvolvimento para professores · Casal Neuro" description="O PINE é um curso de capacitação para professores e profissionais da educação, organizado em módulos, com material completo e comprovação de capacitação." whatsapp="Olá, vim pelo site e quero saber sobre o PINE.">
+  <section class="dark phero">
+    <div class="wrap phero-split">
+      <div>
+        <span class="crumb"><a href="/">Início</a> · <a href="/projetos">Projetos</a> · PINE</span>
+        <h1>PINE: formação em neurodesenvolvimento <b>para quem ensina.</b></h1>
+        {/* TODO(casal): confirmar o nome por extenso do PINE */}
+        <p class="lead">Curso de capacitação para professores e profissionais da educação, organizado em módulos, com material completo e comprovação de capacitação.</p>
+        <div class="acts">
+          <Cta href="/contato?assunto=pine" label="Solicitar apresentação" />
+          <a class="btn2" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="phero-img" style="aspect-ratio:4/3.6"><img src="/img/palco-plateia.webp" alt="Auditório lotado acompanhando a palestra de Carolina e Daniel" style="object-position:center 60%" /></div>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <div class="wrap split">
+      <div>
+        <h2><span class="lt">O</span> desafio</h2>
+        <div class="prose">
+          <p class="first">Professores e profissionais da educação convivem todos os dias com alunos com transtornos do neurodesenvolvimento, muitas vezes sem formação específica para compreender e acolher essas crianças.</p>
+          <p>O PINE leva conhecimento científico e prático para dentro das redes de ensino, em uma linguagem acessível e aplicada à rotina da escola.</p>
+        </div>
+      </div>
+      <div>
+        <h2><span class="lt">Para</span> quem</h2>
+        <ul class="checks">
+          <li>Prefeituras e secretarias de educação</li>
+          <li>Escolas públicas e privadas</li>
+          <li>Professores e profissionais da educação</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark sec" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="lt">Como</span> funciona</h2></div>
+      <div class="steps">
+        <div class="box"><h3>Módulos</h3><p>Conteúdo organizado em módulos, para a equipe avançar no próprio ritmo. <span class="todo">número de aulas e carga horária a confirmar</span></p></div>
+        <div class="box"><h3>Material completo</h3><p>Material de apoio para cada módulo, para consulta durante e depois do curso.</p></div>
+        <div class="box"><h3>Comprovação de capacitação</h3><p>Ao final, cada participante recebe a comprovação de capacitação.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light sec">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="lt">Quem</span> conduz</h2><p class="lead">O PINE é conduzido pelos dois fundadores do Casal Neuro.</p></div>
+      <div class="people" style="max-width:820px">{medicos.map((m) => <PersonCard m={m} />)}</div>
+      <div class="callout" style="margin-top:48px">
+        <div>
+          <h3>Leve o PINE para a sua rede de ensino</h3>
+          <p>Conte um pouco sobre a sua secretaria ou escola, e retornamos com uma apresentação do programa.</p>
+        </div>
+        <Cta href="/contato?assunto=pine" label="Solicitar apresentação" />
+      </div>
+    </div>
+  </section>
+</Base>

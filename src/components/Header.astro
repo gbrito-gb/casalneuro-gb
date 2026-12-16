@@ -1,0 +1,34 @@
+---
+import Cta from './Cta.astro';
+import Icon from './Icon.astro';
+const links = [
+  { href: '/nossa-historia', label: 'Quem somos' },
+  { href: '/projetos', label: 'Projetos' },
+  { href: '/palestras', label: 'Palestras e formações' },
+  { href: '/contato', label: 'Contato' },
+];
+const menu = [
+  { href: '/nossa-historia', label: 'Nossa história' },
+  { href: '/carolina-paranhos', label: 'Carolina Paranhos' },
+  { href: '/daniel-paranhos', label: 'Daniel Paranhos' },
+  { href: '/projetos', label: 'Projetos' },
+  { href: '/palestras', label: 'Palestras e formações' },
+  { href: '/contato', label: 'Contato' },
+];
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Casal Neuro, início"><img src="/img/logo-branco.png" alt="Casal Neuro" width="700" height="278" /></a>
+    <nav class="nav" aria-label="Principal">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <Cta href="/contato" label="Convide o Casal Neuro" />
+    <details class="menu">
+      <summary aria-label="Abrir menu"><Icon name="menu" size={20} /></summary>
+      <nav aria-label="Menu">
+        {menu.map((l) => <a href={l.href}>{l.label}</a>)}
+        <Cta href="/contato" label="Convide o Casal Neuro" />
+      </nav>
+    </details>
+  </div>
+</header>

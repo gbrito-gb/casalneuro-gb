@@ -1,0 +1,20 @@
+---
+import MedicoPage from '../components/MedicoPage.astro';
+import medicos from '../data/medicos.json';
+import Cta from '../components/Cta.astro';
+const m = medicos.find((x) => x.slug === 'carolina-paranhos');
+---
+<MedicoPage m={m}>
+  <section class="light sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="callout">
+        <div>
+          <h3>Projeto autoral: DESENVOLVER</h3>
+          <p>Encontros presenciais que unem experiência e ciência de uma forma leve, com mães, pais e a comunidade escolar, para falar sobre neurodesenvolvimento infantil.</p>
+        </div>
+        {/* TODO(casal): URL do site do DESENVOLVER */}
+        <span class="todo">link do site a confirmar</span>
+      </div>
+    </div>
+  </section>
+</MedicoPage>

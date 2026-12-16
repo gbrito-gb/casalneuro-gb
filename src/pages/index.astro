@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Seal from '../components/Seal.astro';
+import PersonCard from '../components/PersonCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import EventosBand from '../components/EventosBand.astro';
+import FinalCta from '../components/FinalCta.astro';
+import medicos from '../data/medicos.json';
+import projetos from '../data/projetos.json';
+import site from '../data/site.json';
+const posts = [
+  { img: '/img/post-1.webp', alt: 'Post: Durante anos, ele fez a mesma coisa todas as noites. Sem entender por quê.' },
+  { img: '/img/post-2.webp', alt: 'Post: Como é uma primeira consulta de neurologia?' },
+  { img: '/img/post-3.webp', alt: 'Post: Marcos do desenvolvimento são guia, não prova.' },
+];
+---
+<Base title="Casal Neuro · Educação em neurodesenvolvimento com Carolina e Daniel Paranhos" description={site.descricao}>
+  <section class="hero dark">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Educar é <b>abrir caminhos.</b></h1>
+        <p class="lead">Somos uma empresa de educação criada por dois médicos para aproximar o conhecimento sobre neurodesenvolvimento das famílias, das escolas e dos ambientes de trabalho.</p>
+        <div class="acts">
+          <Cta href="/contato" label="Convide o Casal Neuro" />
+          <a class="btn2" href="/nossa-historia">Conheça nossa história</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/casal-estudio.webp" alt="Dra. Carolina e Dr. Daniel Paranhos, de costas um para o outro, sorrindo, em estúdio com fundo azul" width="788" height="1400" fetchpriority="high" />
+      </div>
+      <Seal />
+    </div>
+    <div class="hero-pad"></div>
+  </section>
+
+  <section class="projects" aria-label="O que fazemos">
+    <div class="wrap"><div class="cards">{projetos.map((p) => <ProjectCard p={p} />)}</div></div>
+  </section>
+
+  <section class="light who" aria-labelledby="t-who">
+    <img class="wm" src="/img/infinito.png" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap who-grid" style="position:relative">
+      <div class="who-text">
+        <h2 id="t-who"><span class="lt">Dois médicos,</span> <span class="u">um propósito de ensinar.</span></h2>
+        <p class="lead">O Casal Neuro nasceu do nosso relacionamento e de interesses que sempre nos aproximaram: a medicina, as pessoas e a educação. Ensinar sempre fez parte de quem somos.</p>
+        <Cta href="/nossa-historia" label="Conheça nossa história" />
+      </div>
+      <div class="people">{medicos.map((m) => <PersonCard m={m} />)}</div>
+    </div>
+  </section>
+
+  <EventosBand />
+
+  <section class="light video" aria-labelledby="t-vid">
+    <div class="wrap video-grid">
+      <div class="player">
+        <img src="/img/palco-maos.webp" alt="Carolina e Daniel no palco, de microfone na mão, diante do telão com a foto dos dois" loading="lazy" />
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        {/* TODO(casal): vídeo de apresentação */}
+        <span class="note todo">Vídeo de apresentação em produção</span>
+      </div>
+      <div>
+        <h2 id="t-vid" class="quote">Toda criança cresce, <b class="u">e a história continua.</b></h2>
+        <p class="lead" style="margin-top:18px">Em poucos minutos, contamos quem somos, o que ensinamos e por que escolhemos levar esse conhecimento para além do consultório.</p>
+        <Seal />
+      </div>
+    </div>
+  </section>
+
+  <section class="light posts" aria-labelledby="t-posts">
+    <div class="wrap">
+      <div class="posts-head">
+        <div><Seal /><h2 id="t-posts"><span class="lt">Conteúdo</span> recente</h2></div>
+        <a class="btn2" href={site.redes[0].url}>Seguir no Instagram</a>
+      </div>
+      <div class="grid3">{posts.map((p) => <a class="post" href={site.redes[0].url}><img src={p.img} alt={p.alt} loading="lazy" /></a>)}</div>
+      <div class="handles">{site.redes.map((r) => <a href={r.url}>{r.nome}</a>)}</div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

@@ -1,0 +1,16 @@
+{
+  "nome": "Casal Neuro",
+  "url": "https://casalneuro.com.br",
+  "_url": "TODO(casal): confirmar domínio",
+  "descricao": "Empresa de educação criada pelos médicos Carolina e Daniel Paranhos para aproximar o conhecimento sobre neurodesenvolvimento das famílias, das escolas e dos ambientes de trabalho.",
+  "assinatura": "Toda criança cresce, e a história continua.",
+  "email": null,
+  "_email": "TODO(casal): e-mail institucional no domínio do Casal Neuro",
+  "whatsapp": null,
+  "_whatsapp": "TODO(casal): número no formato 5571999999999",
+  "redes": [
+    { "nome": "@casal.neuro", "url": "https://www.instagram.com/casal.neuro/" },
+    { "nome": "@dra.carolinaparanhos", "url": "https://www.instagram.com/dra.carolinaparanhos/" },
+    { "nome": "@dr.danielparanhos", "url": "https://www.instagram.com/dr.danielparanhos/" }
+  ]
+}

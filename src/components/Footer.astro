@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+import medicos from '../data/medicos.json';
+const nav = [
+  ['/nossa-historia', 'Nossa história'], ['/carolina-paranhos', 'Carolina Paranhos'], ['/daniel-paranhos', 'Daniel Paranhos'],
+  ['/projetos', 'Projetos'], ['/palestras', 'Palestras e formações'], ['/contato', 'Contato'],
+];
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo-branco.png" alt="Casal Neuro" width="700" height="278" loading="lazy" /></a>
+        <p class="sign">{site.assinatura}</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul>{nav.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3>Redes</h3>
+        <ul>{site.redes.map((r) => <li><a href={r.url}>{r.nome}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          {/* TODO(casal): e-mail institucional e WhatsApp */}
+          <li>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="todo">e-mail institucional a confirmar</span>}</li>
+          <li>{site.whatsapp ? <span>WhatsApp</span> : <span class="todo">WhatsApp a confirmar</span>}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>{medicos.map((m, i) => <>{i > 0 && <> &nbsp;·&nbsp; </>}{m.nomeCompleto} · {m.especialidade} · {m.crm} · {m.rqe}</>)}</span>
+      <span><a href="/privacidade">Aviso de privacidade</a> · © {new Date().getFullYear()} Casal Neuro</span>
+    </div>
+  </div>
+</footer>

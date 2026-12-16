@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import projetos from '../../data/projetos.json';
+---
+<Base title="Projetos · Casal Neuro, educação em neurodesenvolvimento" description="PINE, DESENVOLVER, Podcast Casal Neuro e palestras: os projetos educativos de Carolina e Daniel Paranhos sobre neurodesenvolvimento.">
+  <section class="dark phero" style="padding-bottom:180px">
+    <div class="wrap">
+      <span class="crumb"><a href="/">Início</a> · Projetos</span>
+      <h1>Projetos que levam o <b>neurodesenvolvimento</b> para perto das pessoas.</h1>
+      <p class="lead">Cada projeto conversa com um público: escolas e redes de ensino, famílias, profissionais e organizadores de eventos.</p>
+    </div>
+  </section>
+  <section class="projects" style="margin-top:-130px;padding-bottom:96px">
+    <div class="wrap"><div class="cards">{projetos.map((p) => <ProjectCard p={p} />)}</div></div>
+  </section>
+  <FinalCta />
+</Base>
