@@ -1,10 +1,11 @@
 ---
-import Cta from './Cta.astro';
+import Convite from './Convite.astro';
+import opcoes from '../data/convite.json';
 import Icon from './Icon.astro';
 const links = [
   { href: '/nossa-historia', label: 'Quem somos' },
   { href: '/projetos', label: 'Projetos' },
-  { href: '/palestras', label: 'Palestras e formações' },
+  { href: '/palestras', label: 'Palestras, cursos e formações' },
   { href: '/contato', label: 'Contato' },
 ];
 const menu = [
@@ -12,7 +13,7 @@ const menu = [
   { href: '/carolina-paranhos', label: 'Carolina Paranhos' },
   { href: '/daniel-paranhos', label: 'Daniel Paranhos' },
   { href: '/projetos', label: 'Projetos' },
-  { href: '/palestras', label: 'Palestras e formações' },
+  { href: '/palestras', label: 'Palestras, cursos e formações' },
   { href: '/contato', label: 'Contato' },
 ];
 ---
@@ -22,12 +23,13 @@ const menu = [
     <nav class="nav" aria-label="Principal">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
-    <Cta href="/contato" label="Convide o Casal Neuro" />
+    <Convite align="end" />
     <details class="menu">
       <summary aria-label="Abrir menu"><Icon name="menu" size={20} /></summary>
       <nav aria-label="Menu">
         {menu.map((l) => <a href={l.href}>{l.label}</a>)}
-        <Cta href="/contato" label="Convide o Casal Neuro" />
+        <p class="menu-convite">Leve o Casal Neuro até você</p>
+        {opcoes.map((o) => <a href={`/contato?assunto=${o.assunto}`}>{o.titulo}</a>)}
       </nav>
     </details>
   </div>

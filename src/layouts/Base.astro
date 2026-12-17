@@ -32,5 +32,14 @@ const { title, description, whatsapp } = Astro.props;
   </div>
   <Footer />
   <WhatsApp mensagem={whatsapp} />
+  <script>
+    // fecha o menu de convite ao clicar fora ou apertar Esc
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('details.convite[open], details.menu[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('details.convite[open], details.menu[open]').forEach((d) => d.removeAttribute('open'));
+    });
+  </script>
 </body>
 </html>

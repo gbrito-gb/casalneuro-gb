@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 ---
-<Base title="Contato · Convide o Casal Neuro para palestras e formações" description="Convide Carolina e Daniel Paranhos para palestras, cursos e formações sobre neurodesenvolvimento, ou fale sobre o PINE e pedidos de imprensa.">
+<Base title="Contato · Leve o Casal Neuro até você: palestras, cursos e formações" description="Convide Carolina e Daniel Paranhos para palestras, cursos e formações sobre neurodesenvolvimento, ou fale sobre o PINE e pedidos de imprensa.">
   <section class="dark phero" style="padding-bottom:72px">
     <div class="wrap">
       <span class="crumb"><a href="/">Início</a> · Contato</span>
-      <h1>Convide o <b>Casal Neuro.</b></h1>
-      <p class="lead">Palestras, PINE, imprensa ou outro assunto: conte o que você precisa e retornamos o contato.</p>
+      <h1>Leve o Casal Neuro <b>até você.</b></h1>
+      <p class="lead">Instituições, eventos, grupos, PINE ou imprensa: conte o que você precisa e retornamos o contato.</p>
     </div>
   </section>
 
@@ -21,7 +21,9 @@ import site from '../data/site.json';
         <div class="field"><label for="inst">Instituição</label><input id="inst" name="instituicao" autocomplete="organization" /></div>
         <div class="field"><label for="assunto">Assunto</label>
           <select id="assunto" name="assunto" required>
-            <option value="palestra">Palestra, curso ou formação</option>
+            <option value="instituicao">Para sua instituição (escolas, empresas, redes de ensino)</option>
+            <option value="evento">Para seu evento (palestras, congressos, imersões)</option>
+            <option value="grupo">Para seu grupo (encontros e experiências educacionais)</option>
             <option value="pine">PINE</option>
             <option value="imprensa">Imprensa</option>
             <option value="outro">Outro</option>
@@ -50,7 +52,8 @@ import site from '../data/site.json';
   const form = document.getElementById('form') as HTMLFormElement;
   const note = document.getElementById('note') as HTMLParagraphElement;
   const assunto = new URLSearchParams(location.search).get('assunto');
-  if (assunto) (form.elements.namedItem('assunto') as HTMLSelectElement).value = assunto;
+  const sel = form.elements.namedItem('assunto') as HTMLSelectElement;
+  if (assunto && [...sel.options].some((o) => o.value === assunto)) sel.value = assunto;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     note.hidden = false;

@@ -1,5 +1,5 @@
 ---
-import Cta from './Cta.astro';
+import Convite from './Convite.astro';
 import eventos from '../data/eventos.json';
 const ano = Math.max(...eventos.map((e) => e.ano));
 const lista = eventos.filter((e) => e.ano === ano);
@@ -11,7 +11,7 @@ const lista = eventos.filter((e) => e.ano === ano);
     <ul class="tour">{lista.map((e) => <li><b>{e.nome}</b><span>{e.cidade}</span></li>)}</ul>
     <div class="next">
       <p>Seu evento pode ser <b>o próximo.</b></p>
-      <Cta href="/contato" label="Convide o Casal Neuro" />
+      <Convite align="end" />
     </div>
   </div>
 </section>

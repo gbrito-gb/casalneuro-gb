@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import Convite from '../components/Convite.astro';
 import Seal from '../components/Seal.astro';
 import PersonCard from '../components/PersonCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -19,10 +20,11 @@ const posts = [
   <section class="hero dark">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>Educar é <b>abrir caminhos.</b></h1>
-        <p class="lead">Somos uma empresa de educação criada por dois médicos para aproximar o conhecimento sobre neurodesenvolvimento das famílias, das escolas e dos ambientes de trabalho.</p>
+        <h1><span class="brand">Casal Neuro</span><span class="line">Toda criança cresce, <b class="gold">e a história continua.</b></span></h1>
+        <p class="lead">Somos uma empresa de educação em neurodesenvolvimento, da infância à vida adulta, que aproxima o conhecimento científico das famílias, dos profissionais e das instituições.</p>
         <div class="acts">
-          <Cta href="/contato" label="Convide o Casal Neuro" />
+          <Convite />
+          <a class="btn2" href="/projetos">Conheça nossos projetos</a>
           <a class="btn2" href="/nossa-historia">Conheça nossa história</a>
         </div>
       </div>
@@ -41,9 +43,13 @@ const posts = [
   <section class="light who" aria-labelledby="t-who">
     <img class="wm" src="/img/infinito.png" alt="" aria-hidden="true" loading="lazy" />
     <div class="wrap who-grid" style="position:relative">
-      <div class="who-text">
-        <h2 id="t-who"><span class="lt">Dois médicos,</span> <span class="u">um propósito de ensinar.</span></h2>
-        <p class="lead">O Casal Neuro nasceu do nosso relacionamento e de interesses que sempre nos aproximaram: a medicina, as pessoas e a educação. Ensinar sempre fez parte de quem somos.</p>
+      <div class="who-text essence">
+        <p class="eyebrow">Nossa essência</p>
+        <h2 id="t-who"><span class="lt">Duas perspectivas,</span> <span class="u">uma história contínua.</span></h2>
+        <p style="margin-top:20px">Carolina acompanha o início de muitas histórias. Daniel encontra algumas delas anos depois.</p>
+        <p>A medicina nos ensinou a compreender diferentes etapas da vida. A educação nos mostrou que o conhecimento pode conectá-las.</p>
+        <p>Somos médicos, professores, marido e mulher. <b>E também somos pais.</b></p>
+        <p>Foi desse encontro de perspectivas, experiências e propósitos que nasceu o Casal Neuro.</p>
         <Cta href="/nossa-historia" label="Conheça nossa história" />
       </div>
       <div class="people">{medicos.map((m) => <PersonCard m={m} />)}</div>
@@ -61,7 +67,7 @@ const posts = [
         <span class="note todo">Vídeo de apresentação em produção</span>
       </div>
       <div>
-        <h2 id="t-vid" class="quote">Toda criança cresce, <b class="u">e a história continua.</b></h2>
+        <h2 id="t-vid" class="quote">Educar é <b class="u">abrir caminhos.</b></h2>
         <p class="lead" style="margin-top:18px">Em poucos minutos, contamos quem somos, o que ensinamos e por que escolhemos levar esse conhecimento para além do consultório.</p>
         <Seal />
       </div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import Convite from '../components/Convite.astro';
 import Icon from '../components/Icon.astro';
 import EventosBand from '../components/EventosBand.astro';
 import temas from '../data/temas.json';
@@ -11,14 +12,14 @@ const formatos = [
   { t: 'Formação', d: 'Capacitação de equipes de escolas, redes de ensino e empresas.' },
 ];
 ---
-<Base title="Palestras e formações · Carolina e Daniel Paranhos · Casal Neuro" description="Palestras, cursos e formações sobre neurodesenvolvimento com a neuropediatra Carolina Paranhos e o neurologista Daniel Paranhos. Temas, eventos, imprensa e convite." whatsapp="Olá, vim pelo site e quero convidar o Casal Neuro para uma palestra.">
+<Base title="Palestras, cursos e formações · Carolina e Daniel Paranhos · Casal Neuro" description="Palestras, cursos e formações sobre neurodesenvolvimento com a neuropediatra Carolina Paranhos e o neurologista Daniel Paranhos. Temas, eventos, imprensa e convite." whatsapp="Olá, vim pelo site e quero convidar o Casal Neuro para uma palestra.">
   <section class="dark phero">
     <div class="wrap phero-split">
       <div>
-        <span class="crumb"><a href="/">Início</a> · Palestras e formações</span>
+        <span class="crumb"><a href="/">Início</a> · Palestras, cursos e formações</span>
         <h1>Conhecimento sobre neurodesenvolvimento, <b>no palco e na sala de aula.</b></h1>
         <p class="lead">Para organizadores de eventos, escolas, prefeituras, empresas e imprensa. Aqui você encontra tudo para convidar o Casal Neuro.</p>
-        <div class="acts"><Cta href="/contato?assunto=palestra" label="Convide o Casal Neuro" /><a class="btn2" href="#imprensa">Para a imprensa</a></div>
+        <div class="acts"><Convite /><a class="btn2" href="#imprensa">Para a imprensa</a></div>
       </div>
       <div class="phero-img" style="aspect-ratio:4/3.4"><img src="/img/palco-maos.webp" alt="Carolina e Daniel no palco, de microfone na mão, diante do telão com a foto dos dois" fetchpriority="high" /></div>
     </div>
@@ -70,7 +71,7 @@ const formatos = [
     <div class="wrap" style="position:relative">
       <h2><span class="lt">Vamos conversar sobre</span> <span class="hl">o seu evento?</span></h2>
       <p class="lead">Conte o tipo de evento, a cidade e a data prevista. Retornamos com as possibilidades de formato.</p>
-      <div class="acts"><Cta href="/contato?assunto=palestra" label="Enviar convite" /></div>
+      <div class="acts"><Cta href="/contato?assunto=evento" label="Enviar convite" /></div>
     </div>
   </section>
 </Base>

@@ -79,8 +79,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .seal p{font:500 14px/1.25 Montserrat,sans-serif;display:flex;align-items:center;gap:5px}
 .seal small{display:block;font:300 13px/1.25 Montserrat,sans-serif;opacity:.8}
 .seal svg{width:15px;height:15px;flex:none}
-.hero .seal{position:absolute;left:var(--pad);bottom:150px;z-index:3;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);padding:8px 16px 8px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,10,31,.35)}
-.hero .seal p{font-size:12px;white-space:nowrap}.hero .seal small{font-size:11.5px}.hero .seal img{width:34px;height:34px}
+.hero .seal{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;color:#fff;background:rgba(0,10,31,.55);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);padding:8px 16px 8px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,10,31,.4)}
+.hero .seal p{font-size:12px;white-space:nowrap}.hero .seal small{font-size:11.5px;opacity:.75}.hero .seal img{width:34px;height:34px}
 @media(min-width:900px){.hero .seal img{width:44px;height:44px}.hero .seal small{font-size:13px}}
 .hero-pad{height:120px}
 .hero-grid{z-index:1}
@@ -91,9 +91,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .hero-text{padding-block:72px 210px}
   .hero-photo{margin:0;height:640px;align-self:end}
   .hero-photo img{object-position:center 8%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 60%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 60%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
-  .hero .seal{left:auto;right:var(--pad)}
+  .hero .seal{left:auto;right:var(--pad);transform:none}
   .hero-pad{height:150px}
-  .hero .seal{bottom:200px;padding-right:18px}
+  .hero .seal{bottom:28px;padding-right:18px}
   .hero .seal p{font-size:14px}
 }
 
@@ -284,3 +284,27 @@ footer a:hover{color:var(--on-dark)}
 .side{display:grid;gap:16px;align-content:start}
 .side .box a{text-decoration:none;font-weight:500}
 .phero-split h1{font-size:clamp(30px,4.3vw,54px)}
+
+/* botão de convite com opções */
+.convite{position:relative;display:inline-block}
+.convite summary{list-style:none}
+.convite summary::-webkit-details-marker{display:none}
+.convite[open] summary i{transform:rotate(90deg)}
+.convite-panel{position:absolute;top:calc(100% + 10px);z-index:40;width:min(340px,calc(100vw - 32px));background:var(--white);color:var(--ink);border-radius:var(--r-card);box-shadow:var(--shadow-up);padding:8px;display:grid;text-align:left}
+.convite.al-start .convite-panel{left:0}
+.convite.al-end .convite-panel{right:0}
+.convite.al-center .convite-panel{left:50%;transform:translateX(-50%)}
+.convite-panel a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 16px;border-radius:14px;text-decoration:none}
+.convite-panel a:hover,.convite-panel a:focus-visible{background:var(--ice)}
+.convite-panel b{font-size:16px;font-weight:600;grid-column:1}
+.convite-panel small{font-size:14px;color:var(--muted);grid-column:1}
+.convite-panel svg{grid-column:2;grid-row:1/3;color:var(--gold-dark)}
+.menu .menu-convite{padding:10px 14px 4px;font-size:13px;color:var(--on-dark-2)}
+.hero h1 .brand{display:block;font-size:clamp(46px,7.6vw,88px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:14px;color:var(--on-dark)}
+.hero h1 .line{display:block;font-size:clamp(24px,3.1vw,38px);line-height:1.18;font-weight:300;letter-spacing:-.01em}
+.hero h1 .line b{display:inline;font-weight:700}
+.eyebrow{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:10px}
+.essence p{font-size:clamp(16px,1.5vw,17.5px);color:var(--muted);max-width:56ch}
+.essence p+p{margin-top:12px}
+.essence p b{color:var(--ink);font-weight:700}
+.essence .cta{margin-top:28px}

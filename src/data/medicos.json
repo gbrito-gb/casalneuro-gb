@@ -4,7 +4,7 @@
     "nome": "Carolina Paranhos",
     "nomeCompleto": "Dra. Carolina Farias Paranhos",
     "especialidade": "Neuropediatra",
-    "crm": "CRM 29550",
+    "crm": "CRM-BA 29550",
     "rqe": "RQE 22498",
     "foto": "/img/carolina.webp",
     "fotoAlt": "Dra. Carolina Paranhos sorrindo, de blazer verde-oliva",
@@ -32,7 +32,7 @@
     "nome": "Daniel Paranhos",
     "nomeCompleto": "Dr. Daniel Rocha Paranhos",
     "especialidade": "Neurologista",
-    "crm": "CRM 30827",
+    "crm": "CRM-BA 30827",
     "rqe": "RQE 21543",
     "foto": "/img/daniel.webp",
     "fotoAlt": "Dr. Daniel Paranhos sentado em banqueta, de terno cinza, em estúdio azul",
@@ -43,12 +43,12 @@
     "bio": [
       "Médico neurologista, preceptor da Residência Médica em Neurologia do Hospital Geral Roberto Santos, palestrante e cofundador do Casal Neuro, onde atua na direção executiva.",
       "Atua no atendimento de adultos com transtornos do neurodesenvolvimento, com abordagem clínica criteriosa, escuta atenta e prática baseada em evidências científicas.",
-      "Está em fase de conclusão do fellowship em Epilepsia e Eletroencefalografia e cursa MBA em Gestão na PUC. Sua trajetória reúne assistência médica, formação de novos especialistas e educação, conectando conhecimento científico às necessidades de pacientes, famílias e profissionais."
+      "É Fellow em Epilepsia e Eletroencefalografia e cursa MBA em Gestão na PUC. Sua trajetória reúne assistência médica, formação de novos especialistas e educação, conectando conhecimento científico às necessidades de pacientes, famílias e profissionais."
     ],
-    "_bio": "TODO(casal): o terceiro parágrafo tem informações com prazo (fellowship, MBA)",
+    "_bio": "TODO(casal): o terceiro parágrafo tem informação com prazo (MBA em curso)",
     "areas": [
       "Transtornos do neurodesenvolvimento na vida adulta",
-      "Epilepsia e Eletroencefalografia",
+      "Fellow em Epilepsia e Eletroencefalografia",
       "Formação de novos especialistas em Neurologia",
       "Educação para pacientes, famílias e profissionais"
     ],

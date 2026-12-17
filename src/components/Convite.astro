@@ -1,0 +1,19 @@
+---
+// Botão "Leve o Casal Neuro até você" com as três formas de contratação.
+import Icon from './Icon.astro';
+import opcoes from '../data/convite.json';
+interface Props { label?: string; align?: 'start' | 'end' | 'center' }
+const { label = 'Leve o Casal Neuro até você', align = 'start' } = Astro.props;
+---
+<details class:list={['convite', `al-${align}`]}>
+  <summary class="cta"><span>{label}</span><i><Icon name="arrow" size={20} /></i></summary>
+  <div class="convite-panel">
+    {opcoes.map((o) => (
+      <a href={`/contato?assunto=${o.assunto}`}>
+        <b>{o.titulo}</b>
+        <small>{o.texto}</small>
+        <Icon name="arrow" size={18} />
+      </a>
+    ))}
+  </div>
+</details>

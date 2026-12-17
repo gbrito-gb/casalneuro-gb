@@ -1,5 +1,12 @@
 [
-  { "nome": "Congresso Baiano de Neurodesenvolvimento", "cidade": "Salvador, BA", "ano": 2026 },
-  { "nome": "IV Congresso Nordeste de Autismo", "cidade": "Aracaju, SE", "ano": 2026 },
-  { "nome": "Congresso Espectro", "cidade": "Foz do Iguaçu, PR", "ano": 2026 }
+  {
+    "nome": "Congresso Baiano de Neurodesenvolvimento",
+    "cidade": "Salvador, BA",
+    "ano": 2026
+  },
+  {
+    "nome": "IV Congresso Nordeste de Autismo",
+    "cidade": "Aracaju, SE",
+    "ano": 2026
+  }
 ]
